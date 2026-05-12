@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>32 Dental Park | Modern Dental Clinic – Camp, Pune</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b3e;
+    --blue: #1a56db;
+    --sky: #e8f0fe;
+    --accent: #f0a500;
+    --white: #ffffff;
+    --light: #f7f9ff;
+    --gray: #64748b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--white); color: var(--navy); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: var(--navy); padding: 0 6%;
+    display: flex; align-items: center; justify-content: space-between; height: 70px;
+  }
+  .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+  .logo-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+  .logo-words { font-size: 0.85rem; color: rgba(255,255,255,0.85); font-weight: 300; letter-spacing: 0.08em; line-height: 1.4; }
+  .logo-words strong { display: block; font-weight: 600; font-size: 0.95rem; color: white; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { text-decoration: none; color: rgba(255,255,255,0.75); font-size: 0.88rem; font-weight: 400; transition: color 0.2s; }
+  .nav-links a:hover { color: white; }
+  .nav-cta { background: var(--accent); color: var(--navy); padding: 10px 22px; border-radius: 6px;
+    text-decoration: none; font-weight: 600; font-size: 0.85rem; transition: opacity 0.2s; }
+  .nav-cta:hover { opacity: 0.85; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; padding-top: 70px;
+    background: var(--navy);
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '32'; position: absolute; right: -2%; top: 50%; transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif; font-size: 28vw; font-weight: 700;
+    color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none;
+  }
+  .hero-left { padding: 80px 4% 80px 8%; }
+  .hero-tag { display: inline-block; background: rgba(240,165,0,0.15); border: 1px solid rgba(240,165,0,0.3);
+    color: var(--accent); font-size: 0.78rem; padding: 6px 14px; border-radius: 20px;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 28px; font-weight: 500; }
+  h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 700; color: white; line-height: 1.2; margin-bottom: 22px; }
+  h1 span { color: var(--accent); }
+  .hero-desc { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.8; max-width: 480px; margin-bottom: 40px; }
+  .hero-btns { display: flex; gap: 16px; }
+  .btn-gold { background: var(--accent); color: var(--navy); padding: 14px 30px; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: opacity 0.2s; }
+  .btn-gold:hover { opacity: 0.85; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,0.3); color: white; padding: 14px 28px;
+    border-radius: 8px; text-decoration: none; font-weight: 400; font-size: 0.9rem; transition: all 0.2s; }
+  .btn-ghost:hover { border-color: white; }
+  .hero-metrics { display: flex; gap: 0; margin-top: 56px; }
+  .metric { padding-right: 36px; border-right: 1px solid rgba(255,255,255,0.1); margin-right: 36px; }
+  .metric:last-child { border: none; }
+  .metric-val { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 700; color: var(--accent); }
+  .metric-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.06em; }
+  .hero-right { padding: 80px 6% 80px 0; display: flex; flex-direction: column; gap: 16px; position: relative; z-index: 1; }
+  .info-strip {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 22px 26px; display: flex; gap: 16px; align-items: center;
+    transition: all 0.3s; cursor: default;
+    animation: slideIn 0.6s both;
+  }
+  .info-strip:nth-child(2) { animation-delay: 0.1s; }
+  .info-strip:nth-child(3) { animation-delay: 0.2s; }
+  .info-strip:hover { background: rgba(255,255,255,0.1); border-color: rgba(240,165,0,0.4); }
+  @keyframes slideIn { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:none} }
+  .strip-icon { width: 46px; height: 46px; background: rgba(240,165,0,0.15); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .strip-title { color: white; font-weight: 500; font-size: 0.95rem; margin-bottom: 4px; }
+  .strip-text { color: rgba(255,255,255,0.55); font-size: 0.82rem; line-height: 1.5; }
+
+  /* ABOUT */
+  .about { padding: 100px 8%; background: var(--light); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-badge { display: inline-block; background: var(--sky); color: var(--blue); font-size: 0.78rem;
+    padding: 6px 14px; border-radius: 20px; margin-bottom: 18px; font-weight: 500; letter-spacing: 0.05em; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 700; margin-bottom: 18px; line-height: 1.25; }
+  .about-text { color: var(--gray); font-size: 0.95rem; line-height: 1.8; margin-bottom: 16px; }
+  .about-features { display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+  .feature { display: flex; gap: 12px; align-items: center; }
+  .feat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); flex-shrink: 0; }
+  .feat-text { font-size: 0.9rem; color: var(--navy); font-weight: 500; }
+  .about-visual { background: var(--navy); border-radius: 24px; padding: 48px; color: white; }
+  .about-visual h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: 32px; }
+  .stat-list { display: flex; flex-direction: column; gap: 24px; }
+  .stat-item { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .stat-item:last-child { border: none; padding: 0; }
+  .stat-item-label { font-size: 0.88rem; color: rgba(255,255,255,0.65); }
+  .stat-item-val { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+
+  /* SERVICES */
+  .services { padding: 100px 8%; background: white; }
+  .section-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--blue); font-weight: 600; margin-bottom: 12px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #e8edf5; border-radius: 16px; overflow: hidden; margin-top: 48px; }
+  .svc { background: white; padding: 36px; transition: background 0.3s; }
+  .svc:hover { background: var(--navy); }
+  .svc:hover .svc-name, .svc:hover .svc-desc { color: white; }
+  .svc:hover .svc-icon-box { background: rgba(240,165,0,0.2); }
+  .svc-icon-box { width: 52px; height: 52px; background: var(--sky); border-radius: 12px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 18px; transition: background 0.3s; }
+  .svc-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; transition: color 0.3s; }
+  .svc-desc { font-size: 0.84rem; color: var(--gray); line-height: 1.65; transition: color 0.3s; }
+
+  /* PROCESS */
+  .process { padding: 100px 8%; background: var(--navy); color: white; }
+  .process .section-label { color: var(--accent); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 56px; position: relative; }
+  .steps::before { content: ''; position: absolute; top: 36px; left: 10%; right: 10%; height: 1px; background: rgba(255,255,255,0.1); }
+  .step { text-align: center; position: relative; }
+  .step-circle { width: 72px; height: 72px; border: 2px solid rgba(240,165,0,0.4); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; background: var(--navy); position: relative; z-index: 1; }
+  .step-num { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: var(--accent); }
+  .step-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 10px; }
+  .step-text { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* CONTACT */
+  .contact { padding: 100px 8%; background: var(--light); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; }
+  .contact-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 36px; }
+  .info-row { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .info-icon-box { width: 44px; height: 44px; background: var(--sky); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .info-key { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray); margin-bottom: 4px; }
+  .info-value { font-weight: 500; font-size: 0.92rem; color: var(--navy); line-height: 1.5; }
+  .contact-form { background: white; border-radius: 20px; padding: 44px; box-shadow: 0 8px 40px rgba(0,0,0,0.07); }
+  .contact-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 28px; }
+  .fg { margin-bottom: 18px; }
+  .fg label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--gray); margin-bottom: 6px; }
+  .fg input, .fg select, .fg textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid #e2e8f0; border-radius: 8px;
+    font-family: 'Outfit', sans-serif; font-size: 0.88rem; color: var(--navy); outline: none; transition: border 0.2s;
+  }
+  .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--blue); }
+  .fg textarea { height: 90px; resize: vertical; }
+  .fr { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .sbtn { width: 100%; background: var(--navy); color: white; border: none; padding: 14px;
+    border-radius: 8px; font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: background 0.2s; letter-spacing: 0.03em; }
+  .sbtn:hover { background: var(--blue); }
+
+  /* FOOTER */
+  footer { background: #060f24; color: rgba(255,255,255,0.6); padding: 56px 8% 28px; }
+  .fgrid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
+  .fbrand h4 { font-family: 'Cormorant Garamond', serif; color: white; font-size: 1.3rem; margin-bottom: 14px; }
+  .fbrand p { font-size: 0.86rem; line-height: 1.7; max-width: 280px; }
+  .fcol h5 { color: white; font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 18px; }
+  .fcol ul { list-style: none; }
+  .fcol ul li { margin-bottom: 10px; }
+  .fcol ul li a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.86rem; transition: color 0.2s; }
+  .fcol ul li a:hover { color: var(--accent); }
+  .fbot { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; font-size: 0.8rem; text-align: center; }
+
+  @media(max-width:768px) {
+    .hero, .about, .contact-wrap, .fgrid { grid-template-columns: 1fr; }
+    .hero-right, .hero::after { display: none; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-num">32</div>
+    <div class="logo-words"><strong>Dental Park</strong>Camp · Pune</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:+918149100088" class="nav-cta">Book Now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">⚡ Modern Dental Clinic — Camp, Pune</div>
+    <h1>Advanced Care<br>for All <span>32</span> of<br>Your Teeth</h1>
+    <p class="hero-desc">A brand-new, fully equipped dental clinic at Quarter Gate Chowk — bringing world-class dentistry to the heart of Camp, Pune.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Schedule Visit</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric"><div class="metric-val">32</div><div class="metric-label">Teeth We Care For</div></div>
+      <div class="metric"><div class="metric-val">100%</div><div class="metric-label">Sterilised</div></div>
+      <div class="metric"><div class="metric-val">0</div><div class="metric-label">Wait Time Goal</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="info-strip"><div class="strip-icon">🏥</div><div><div class="strip-title">Fully Modern Clinic</div><div class="strip-text">Brand-new facility with digital X-rays, advanced sterilisation & comfortable operatories.</div></div></div>
+    <div class="info-strip"><div class="strip-icon">📍</div><div><div class="strip-title">Opp YMCA, Camp</div><div class="strip-text">Khopkar Heights, 204, Quarter Gate Chowk, Camp, Pune 411001 — easy to find, easy to reach.</div></div></div>
+    <div class="info-strip"><div class="strip-icon">📞</div><div><div class="strip-title">Call to Book</div><div class="strip-text">+91 81491 00088 — friendly staff ready to assist you with appointments.</div></div></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div>
+    <span class="about-badge">About 32 Dental Park</span>
+    <h2>A New Standard of Dental Excellence in Camp</h2>
+    <p class="about-text">32 Dental Park is Pune's newest modern dental clinic, designed from the ground up to provide a premium patient experience. Located conveniently opposite the YMCA in Camp, we combine the latest dental technology with skilled practitioners who prioritise your comfort.</p>
+    <p class="about-text">Whether you need a routine clean, cosmetic enhancement, or complex restorative treatment, our team is equipped to deliver results you'll love.</p>
+    <div class="about-features">
+      <div class="feature"><div class="feat-dot"></div><div class="feat-text">Digital X-Ray & OPG Imaging</div></div>
+      <div class="feature"><div class="feat-dot"></div><div class="feat-text">Autoclave & UV Sterilisation</div></div>
+      <div class="feature"><div class="feat-dot"></div><div class="feat-text">Experienced & Certified Dentists</div></div>
+      <div class="feature"><div class="feat-dot"></div><div class="feat-text">Comfortable, Anxiety-Free Environment</div></div>
+      <div class="feature"><div class="feat-dot"></div><div class="feat-text">Flexible Appointment Timings</div></div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <h3>Why 32 Dental Park?</h3>
+    <div class="stat-list">
+      <div class="stat-item"><div class="stat-item-label">Location</div><div class="stat-item-val">Camp</div></div>
+      <div class="stat-item"><div class="stat-item-label">Clinic Age</div><div class="stat-item-val">New</div></div>
+      <div class="stat-item"><div class="stat-item-label">Technology</div><div class="stat-item-val">Latest</div></div>
+      <div class="stat-item"><div class="stat-item-label">Sterilisation</div><div class="stat-item-val">100%</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-label">Our Services</div>
+  <h2>Comprehensive Dental Care</h2>
+  <div class="services-grid">
+    <div class="svc"><div class="svc-icon-box">🪥</div><div class="svc-name">Scaling & Polishing</div><div class="svc-desc">Professional cleaning to remove tartar and plaque, leaving teeth sparkling clean.</div></div>
+    <div class="svc"><div class="svc-icon-box">🔬</div><div class="svc-name">Dental Diagnosis</div><div class="svc-desc">Comprehensive oral examination with digital X-rays for accurate diagnosis and planning.</div></div>
+    <div class="svc"><div class="svc-icon-box">💎</div><div class="svc-name">Cosmetic Dentistry</div><div class="svc-desc">Veneers, bonding, and whitening for a smile that radiates confidence.</div></div>
+    <div class="svc"><div class="svc-icon-box">🦷</div><div class="svc-name">Fillings & Restorations</div><div class="svc-desc">Tooth-coloured composite restorations that blend seamlessly with your natural teeth.</div></div>
+    <div class="svc"><div class="svc-icon-box">🏗️</div><div class="svc-name">Crowns & Bridges</div><div class="svc-desc">Durable, aesthetic crowns and bridges to restore damaged or missing teeth.</div></div>
+    <div class="svc"><div class="svc-icon-box">😌</div><div class="svc-name">Pain-Free RCT</div><div class="svc-desc">Advanced rotary root canal treatment — painless, precise, and preserving your natural tooth.</div></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="section-label">How It Works</div>
+  <h2 style="color:white;font-family:'Cormorant Garamond',serif;font-size:clamp(1.9rem,3vw,2.6rem)">Simple Steps to a Healthier Smile</h2>
+  <div class="steps">
+    <div class="step"><div class="step-circle"><div class="step-num">1</div></div><div class="step-title">Call & Book</div><div class="step-text">Call +91 81491 00088 or fill our online form to schedule your visit at your convenience.</div></div>
+    <div class="step"><div class="step-circle"><div class="step-num">2</div></div><div class="step-title">Consultation</div><div class="step-text">Our dentist performs a thorough oral examination and discusses your treatment needs.</div></div>
+    <div class="step"><div class="step-circle"><div class="step-num">3</div></div><div class="step-title">Treatment</div><div class="step-text">Receive expert, painless dental care with the latest equipment and techniques.</div></div>
+    <div class="step"><div class="step-circle"><div class="step-num">4</div></div><div class="step-title">Follow-Up</div><div class="step-text">We schedule follow-ups and provide guidance for maintaining your results long-term.</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2>Book Your Visit</h2>
+  <div class="contact-wrap" style="margin-top:48px">
+    <div class="contact-info">
+      <h3>Find Us at Camp, Pune</h3>
+      <div class="info-row"><div class="info-icon-box">📍</div><div><div class="info-key">Address</div><div class="info-value">Khopkar Heights, 204, Quarter Gate Chowk,<br>Opp YMCA, Camp, Pune 411001</div></div></div>
+      <div class="info-row"><div class="info-icon-box">📞</div><div><div class="info-key">Phone</div><div class="info-value">+91 81491 00088</div></div></div>
+      <div class="info-row"><div class="info-icon-box">🕐</div><div><div class="info-key">Hours</div><div class="info-value">Monday–Saturday: 10:00 AM – 8:00 PM<br>Sunday: Closed</div></div></div>
+      <div class="info-row"><div class="info-icon-box">📌</div><div><div class="info-key">Landmark</div><div class="info-value">Opposite YMCA, Quarter Gate Chowk, Camp</div></div></div>
+    </div>
+    <div class="contact-form">
+      <h3>Request an Appointment</h3>
+      <div class="fr">
+        <div class="fg"><label>First Name</label><input type="text" placeholder="Riya"></div>
+        <div class="fg"><label>Last Name</label><input type="text" placeholder="Joshi"></div>
+      </div>
+      <div class="fg"><label>Mobile Number</label><input type="tel" placeholder="+91 81491 00088"></div>
+      <div class="fg"><label>Service Needed</label>
+        <select>
+          <option>Choose a Service</option>
+          <option>Scaling & Polishing</option>
+          <option>Consultation</option>
+          <option>Cosmetic Dentistry</option>
+          <option>Root Canal</option>
+          <option>Crowns & Bridges</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg"><label>Preferred Time</label>
+        <select>
+          <option>Select Preferred Slot</option>
+          <option>Morning (10AM – 1PM)</option>
+          <option>Afternoon (1PM – 5PM)</option>
+          <option>Evening (5PM – 8PM)</option>
+        </select>
+      </div>
+      <div class="fg"><label>Additional Notes</label><textarea placeholder="Any specific concerns..."></textarea></div>
+      <button class="sbtn">Confirm Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fgrid">
+    <div class="fbrand">
+      <h4>32 Dental Park</h4>
+      <p>Modern dental clinic in Camp, Pune — delivering comprehensive care for all 32 teeth with the latest technology and expert hands.</p>
+    </div>
+    <div class="fcol">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">Scaling & Polishing</a></li>
+        <li><a href="#">Cosmetic Dentistry</a></li>
+        <li><a href="#">Root Canal</a></li>
+        <li><a href="#">Crowns & Bridges</a></li>
+        <li><a href="#">Dental Implants</a></li>
+      </ul>
+    </div>
+    <div class="fcol">
+      <h5>Visit Us</h5>
+      <ul>
+        <li><a href="tel:+918149100088">+91 81491 00088</a></li>
+        <li><a href="#">Quarter Gate Chowk, Camp</a></li>
+        <li><a href="#">Pune 411001</a></li>
+        <li><a href="#">Mon–Sat: 10AM–8PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbot">© 2025 32 Dental Park · Camp, Pune · All Rights Reserved</div>
+</footer>
+
+</body>
+</html>
